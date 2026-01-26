@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Capabilities from "@/components/Capabilities";
+
 import About from "@/components/About";
 import Footer from "@/components/Footer";
 
@@ -10,8 +11,10 @@ const Index = () => {
       <Navbar />
       <main className="w-full mx-auto max-w-[1920px] md:border-x border-white/10 bg-background">
         <Hero />
-        <Capabilities />
         <About />
+        <Capabilities />
+
+       
         <Footer />
       </main>
     </div>

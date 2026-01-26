@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Send, Facebook, Instagram, Linkedin } from "lucide-react";
+import { ArrowUpRight, Send, Github, Linkedin, Mail, FileText, ExternalLink } from "lucide-react";
 
 const Footer = () => {
   const [formData, setFormData] = useState({ name: "", email: "" });
@@ -72,7 +72,7 @@ const Footer = () => {
                 transition: { duration: 0.6, delay: 0.2 }
               })}
             >
-              Scale Up?
+              Collaborate?
             </MotionSpan>
           </MotionH2>
           
@@ -85,34 +85,55 @@ const Footer = () => {
               transition: { duration: 0.5, delay: 0.3 }
             })}
           >
-            Let's discuss how we can transform your digital presence. Based in Chitwan, serving the world.
+            Let's discuss how we can build scalable, enterprise-grade applications together. Based in Nepal, serving global markets.
           </MotionP>
           
-          <MotionA 
-            href="mailto:hello@yetigrowth.np" 
-            className="inline-flex items-center gap-3 border-b-2 border-primary-foreground pb-1 text-xl md:text-2xl font-mono hover:pl-4 transition-all duration-300 group"
-            {...(isMounted && {
-              initial: { opacity: 0, y: 20 },
-              whileInView: { opacity: 1, y: 0 },
-              viewport: { once: true },
-              transition: { duration: 0.5, delay: 0.4 },
-              whileHover: { x: 10 }
-            })}
-          >
-            hello@yetigrowth.np
-            {isMounted ? (
-              <motion.div
-                animate={{ x: [0, 5, 0], y: [0, -5, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              >
-                <ArrowUpRight className="w-6 h-6" />
-              </motion.div>
-            ) : (
-              <div>
-                <ArrowUpRight className="w-6 h-6" />
-              </div>
-            )}
-          </MotionA>
+          <div className="space-y-4">
+            <MotionA 
+              href="mailto:anddhital@gmail.com" 
+              className="inline-flex items-center gap-3 border-b-2 border-primary-foreground pb-1 text-xl md:text-2xl font-mono hover:pl-4 transition-all duration-300 group"
+              {...(isMounted && {
+                initial: { opacity: 0, y: 20 },
+                whileInView: { opacity: 1, y: 0 },
+                viewport: { once: true },
+                transition: { duration: 0.5, delay: 0.4 },
+                whileHover: { x: 10 }
+              })}
+            >
+              anddhital@gmail.com
+              {isMounted ? (
+                <motion.div
+                  animate={{ x: [0, 5, 0], y: [0, -5, 0] }}
+                  transition={{ duration: 1.5, repeat: Infinity }}
+                >
+                  <ArrowUpRight className="w-6 h-6" />
+                </motion.div>
+              ) : (
+                <div>
+                  <ArrowUpRight className="w-6 h-6" />
+                </div>
+              )}
+            </MotionA>
+            
+            {/* UPDATED CV LINK - Now opens in new tab */}
+            <MotionA 
+              href="/Ananda_Dhital_CV.pdf" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 text-lg font-mono hover:pl-4 transition-all duration-300 group text-primary-foreground/80"
+              {...(isMounted && {
+                initial: { opacity: 0, y: 20 },
+                whileInView: { opacity: 1, y: 0 },
+                viewport: { once: true },
+                transition: { duration: 0.5, delay: 0.45 },
+                whileHover: { x: 10 }
+              })}
+            >
+              <FileText className="w-5 h-5" />
+              View Full CV
+              <ExternalLink className="w-4 h-4 ml-1" />
+            </MotionA>
+          </div>
         </div>
 
         <div className="w-full md:w-1/3 flex flex-col justify-between">
@@ -152,6 +173,22 @@ const Footer = () => {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="w-full bg-transparent border-b border-primary-foreground/30 py-3 text-sm font-mono uppercase placeholder-primary-foreground/50 focus:outline-none focus:border-primary-foreground transition-colors"
                 required
+              />
+            </MotionWrapper>
+            
+            <MotionWrapper 
+              className="relative"
+              {...(isMounted && {
+                initial: { opacity: 0, y: 20 },
+                whileInView: { opacity: 1, y: 0 },
+                viewport: { once: true },
+                transition: { duration: 0.5, delay: 0.35 }
+              })}
+            >
+              <textarea 
+                placeholder="PROJECT DETAILS" 
+                rows={3}
+                className="w-full bg-transparent border-b border-primary-foreground/30 py-3 text-sm font-mono uppercase placeholder-primary-foreground/50 focus:outline-none focus:border-primary-foreground transition-colors resize-none"
               />
             </MotionWrapper>
             
@@ -201,7 +238,7 @@ const Footer = () => {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
               >
-                ✓ Request Sent! We'll contact you within 24 hours.
+                ✓ Request Sent! I'll contact you within 24 hours.
               </motion.div>
             )}
           </div>
@@ -216,15 +253,17 @@ const Footer = () => {
             })}
           >
             {[
-              { Icon: Facebook, href: "#", label: "Facebook" },
-              { Icon: Instagram, href: "#", label: "Instagram" },
-              { Icon: Linkedin, href: "#", label: "LinkedIn" },
+              { Icon: Github, href: "https://github.com/ananddhtl", label: "GitHub" },
+              { Icon: Linkedin, href: "https://www.linkedin.com/in/ananda-dhital-533b06247/", label: "LinkedIn" },
+              { Icon: Mail, href: "mailto:anddhital@gmail.com", label: "Email" },
             ].map(({ Icon, href, label }, index) => {
               const LinkComponent = isMounted ? motion.a : 'a';
               return (
                 <LinkComponent 
                   key={index}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="p-3 border border-primary-foreground/20 hover:bg-primary-foreground hover:text-primary transition-colors rounded-full"
                   {...(isMounted && {
@@ -253,8 +292,8 @@ const Footer = () => {
           transition: { delay: 0.6 }
         })}
       >
-        <span>© 2025 YetiGrowth Agency.</span>
-        <span className="mt-2 md:mt-0">Designed in Nepal</span>
+        <span>© {new Date().getFullYear()} Ananda Dhital. Full Stack Developer</span>
+        <span className="mt-2 md:mt-0"></span>
       </MotionWrapper>
     </footer>
   );

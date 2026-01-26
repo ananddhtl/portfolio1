@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Send, Mail, Phone, MapPin, Github, Linkedin, FileText, Code2, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
 
@@ -11,7 +11,7 @@ export default function Contact() {
     name: "",
     email: "",
     company: "",
-    service: "",
+    projectType: "",
     message: "",
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -21,13 +21,25 @@ export default function Contact() {
     setIsSubmitted(true);
     setTimeout(() => {
       setIsSubmitted(false);
-      setFormData({ name: "", email: "", company: "", service: "", message: "" });
+      setFormData({ name: "", email: "", company: "", projectType: "", message: "" });
     }, 3000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
+  const projectTypes = [
+    "Enterprise Backend Development",
+    "Full-Stack Application",
+    "API Development & Integration",
+    "System Architecture Design",
+    "Cloud Infrastructure Setup",
+    "Database Optimization",
+    "AI/ML Integration",
+    "Technical Consultation",
+    "Other"
+  ];
 
   return (
     <div className="min-h-screen">
@@ -41,15 +53,16 @@ export default function Contact() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex items-center gap-3 mb-6">
-              <Mail className="w-5 h-5 text-primary" />
-              <span className="font-mono text-xs tracking-widest text-primary uppercase">Get in Touch</span>
+              <Code2 className="w-5 h-5 text-primary" />
+              <span className="font-mono text-xs tracking-widest text-primary uppercase">Technical Collaboration</span>
             </div>
             <h1 className="font-display text-5xl md:text-7xl text-white font-medium tracking-tight mb-6">
-              Let's Start<br />
-              <span className="text-primary">Something Great</span>
+              Let's Build<br />
+              <span className="text-primary">Together</span>
             </h1>
-            <p className="text-neutral-400 text-lg max-w-xl">
-              Ready to elevate your digital presence? We'd love to hear about your project and explore how we can help.
+            <p className="text-neutral-400 text-lg max-w-2xl">
+              Interested in collaborating on an enterprise project or need technical consultation? 
+              Let's discuss how we can transform your ideas into scalable, high-performance applications.
             </p>
           </motion.div>
         </section>
@@ -98,7 +111,7 @@ export default function Contact() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-xs font-mono text-neutral-400 uppercase tracking-wider mb-2">
-                    Company
+                    Company / Organization
                   </label>
                   <input
                     type="text"
@@ -111,20 +124,20 @@ export default function Contact() {
                 </div>
                 <div>
                   <label className="block text-xs font-mono text-neutral-400 uppercase tracking-wider mb-2">
-                    Service Interested In
+                    Project Type
                   </label>
                   <select
-                    name="service"
-                    value={formData.service}
+                    name="projectType"
+                    value={formData.projectType}
                     onChange={handleChange}
                     className="w-full bg-background border border-white/10 px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"
                   >
-                    <option value="">Select a service</option>
-                    <option value="influencer">Influencer Marketing</option>
-                    <option value="design">Graphic Design</option>
-                    <option value="photo-video">Photography & Videography</option>
-                    <option value="development">Web & App Development</option>
-                    <option value="other">Other</option>
+                    <option value="">Select project type</option>
+                    {projectTypes.map((type, index) => (
+                      <option key={index} value={type.toLowerCase().replace(/\s+/g, '-')}>
+                        {type}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -138,15 +151,15 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   required
-                  rows={5}
+                  rows={6}
                   className="w-full bg-transparent border border-white/10 px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors resize-none"
-                  placeholder="Tell us about your project, goals, and timeline..."
+                  placeholder="Describe your project, technical requirements, timeline, and any specific challenges..."
                 />
               </div>
 
               <motion.button
                 onClick={handleSubmit}
-                className="w-full md:w-auto border border-primary text-primary px-8 py-4 hover:bg-primary hover:text-background transition-colors flex items-center justify-center gap-3 font-mono text-sm uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full md:w-auto border border-primary bg-primary/10 text-primary px-8 py-4 hover:bg-primary hover:text-background transition-colors flex items-center justify-center gap-3 font-mono text-sm uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 disabled={isSubmitted}
@@ -158,7 +171,7 @@ export default function Contact() {
                   </>
                 ) : (
                   <>
-                    <span>Send Message</span>
+                    <span>Send Technical Inquiry</span>
                     <Send className="w-4 h-4" />
                   </>
                 )}
@@ -170,7 +183,7 @@ export default function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   className="bg-primary/10 border border-primary/20 p-4 text-primary text-sm font-mono"
                 >
-                  ✓ Message Sent! We'll get back to you within 24 hours.
+                  ✓ Technical inquiry sent! I'll review and respond within 24 hours.
                 </motion.div>
               )}
             </motion.div>
@@ -183,11 +196,11 @@ export default function Contact() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              <h2 className="font-mono text-xs tracking-widest text-primary mb-8 uppercase">Contact Information</h2>
+              <h2 className="font-mono text-xs tracking-widest text-primary mb-8 uppercase">Get in Touch</h2>
 
               <div className="space-y-8">
                 <motion.a
-                  href="mailto:hello@yetigrowth.np"
+                  href="mailto:anandadhital@example.com"
                   className="flex items-start gap-4 group"
                   whileHover={{ x: 5 }}
                 >
@@ -196,12 +209,12 @@ export default function Contact() {
                   </div>
                   <div>
                     <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Email</span>
-                    <span className="text-white group-hover:text-primary transition-colors">hello@yetigrowth.np</span>
+                    <span className="text-white group-hover:text-primary transition-colors">anandadhital@example.com</span>
                   </div>
                 </motion.a>
 
                 <motion.a
-                  href="tel:+9771234567890"
+                  href="tel:+9779865505986"
                   className="flex items-start gap-4 group"
                   whileHover={{ x: 5 }}
                 >
@@ -209,8 +222,23 @@ export default function Contact() {
                     <Phone className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Phone</span>
+                    <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Phone / WhatsApp</span>
                     <span className="text-white group-hover:text-primary transition-colors">+977 986 5505 986</span>
+                  </div>
+                </motion.a>
+
+                <motion.a
+                  href="/Ananda_Dhital_CV.pdf"
+                  download
+                  className="flex items-start gap-4 group"
+                  whileHover={{ x: 5 }}
+                >
+                  <div className="w-12 h-12 border border-white/10 flex items-center justify-center group-hover:border-primary transition-colors">
+                    <FileText className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Resume / CV</span>
+                    <span className="text-white group-hover:text-primary transition-colors">Download Full CV</span>
                   </div>
                 </motion.a>
 
@@ -219,10 +247,23 @@ export default function Contact() {
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Office</span>
+                    <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Location</span>
                     <span className="text-white">
-                      Bharatpur-10, Chitwan<br />
-                      Nepal 44600
+                      Based in Nepal<br />
+                      Available for Remote Work Worldwide
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 border border-white/10 flex items-center justify-center">
+                    <Calendar className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Availability</span>
+                    <span className="text-white">
+                      Currently Available<br />
+                      For New Projects & Consultations
                     </span>
                   </div>
                 </div>
@@ -230,27 +271,21 @@ export default function Contact() {
 
               {/* Social Links */}
               <div className="mt-12 pt-8 border-t border-white/10">
-                <span className="block text-xs font-mono text-neutral-500 uppercase mb-4">Follow Us</span>
+                <span className="block text-xs font-mono text-neutral-500 uppercase mb-4">Connect With Me</span>
                 <div className="flex gap-4">
                   <motion.div whileHover={{ y: -3 }}>
                     <Link
-                      href="#"
+                      href="https://github.com/anandadhital"
+                      target="_blank"
                       className="w-12 h-12 border border-white/10 flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-colors"
                     >
-                      <Facebook className="w-5 h-5 text-primary" />
+                      <Github className="w-5 h-5 text-primary" />
                     </Link>
                   </motion.div>
                   <motion.div whileHover={{ y: -3 }}>
                     <Link
-                      href="#"
-                      className="w-12 h-12 border border-white/10 flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-colors"
-                    >
-                      <Instagram className="w-5 h-5 text-primary" />
-                    </Link>
-                  </motion.div>
-                  <motion.div whileHover={{ y: -3 }}>
-                    <Link
-                      href="#"
+                      href="https://linkedin.com/in/anandadhital"
+                      target="_blank"
                       className="w-12 h-12 border border-white/10 flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-colors"
                     >
                       <Linkedin className="w-5 h-5 text-primary" />
@@ -258,23 +293,67 @@ export default function Contact() {
                   </motion.div>
                 </div>
               </div>
+
+              {/* Response Time */}
+              <div className="mt-8 p-4 border border-white/10 bg-background/50">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-2 h-2 bg-primary animate-pulse rounded-full" />
+                  <span className="text-xs font-mono text-primary uppercase">Response Time</span>
+                </div>
+                <p className="text-sm text-neutral-400">
+                  I typically respond to technical inquiries within 24 hours. For urgent matters, please call or WhatsApp.
+                </p>
+              </div>
             </motion.div>
           </div>
         </section>
 
-        {/* Map Placeholder */}
-        <section className="h-64 md:h-96 bg-secondary/30 flex items-center justify-center border-b border-white/10">
-          <div className="text-center">
-            <MapPin className="w-12 h-12 text-primary/30 mx-auto mb-4" />
-            <p className="text-neutral-500 font-mono text-sm">Chitwan, Nepal</p>
-          </div>
+        {/* Services Preview */}
+        <section className="p-6 md:p-12 border-b border-white/10 bg-secondary/10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <h2 className="font-display text-2xl md:text-3xl text-white mb-6 text-center">Common Collaboration Types</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                {
+                  title: "Enterprise Backend",
+                  description: "Node.js, Laravel, microservices, database design, and API development for high-traffic applications."
+                },
+                {
+                  title: "Full-Stack Development",
+                  description: "End-to-end application development with React/Next.js frontends and scalable backends."
+                },
+                {
+                  title: "Technical Consultation",
+                  description: "System architecture review, performance optimization, and technical leadership for development teams."
+                }
+              ].map((service, index) => (
+                <motion.div
+                  key={index}
+                  className="border border-white/10 p-6 hover:border-primary/30 transition-colors"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.1 }}
+                >
+                  <h3 className="font-display text-xl text-white mb-3">{service.title}</h3>
+                  <p className="text-neutral-400 text-sm">{service.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </section>
 
         {/* Minimal Footer */}
         <footer className="p-6 md:p-8 flex flex-col md:flex-row justify-between items-center text-xs font-mono uppercase tracking-widest text-neutral-500">
-          <span>© 2025 YetiGrowth Agency.</span>
-          <span className="mt-2 md:mt-0">Designed in Nepal</span>
+          <span>© {new Date().getFullYear()} Ananda Dhital. Full Stack Developer</span>
+          <span className="mt-2 md:mt-0">Available for Remote Collaboration</span>
         </footer>
       </main>
     </div>
-  )}
+  );
+}

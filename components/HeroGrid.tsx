@@ -38,7 +38,7 @@ const GridTile = ({ index, onReveal, showPlus, isRevealed }: GridTileProps) => {
 };
 
 // Terminal Component
-const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
+const DeveloperTerminal = ({ revealProgress }: { revealProgress: number }) => {
   const [lines, setLines] = useState<Array<{
     type: string;
     text?: string;
@@ -58,8 +58,8 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
   const cmds = [
     {
       prompt: "@ananda:~$ ",
-      command: "rm -r procrastination",
-      output: "while you are scratching,\nyour competitor optimized, launched,\nand captured your customers."
+      command: "solve --complex-problem --production-ready",
+      output: "while you over-engineered,\nyour competitor shipped,\nusers paid,\nand the market moved on."
     }
   ];
 
@@ -82,9 +82,9 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
       // Initial animation sequence
       const initSequence = async () => {
         await delay(500);
-        addLine({ type: 'comment', text: '# Welcome to th site' });
+        addLine({ type: 'comment', text: '# Welcome to my development terminal' });
         await delay(100);
-        addLine({ type: 'comment', text: '# From site valley to search summit' });
+        addLine({ type: 'comment', text: '# Full Stack Developer • 4+ years experience' });
         await delay(800);
         
         // Execute command
@@ -94,8 +94,8 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
         await delay(800);
         setInteractive(true);
         addLine({ type: 'info', text: '' });
-        addLine({ type: 'info', text: '// Interactive mode enabled.' });
-        addLine({ type: 'info', text: '// Type /help for commands.' });
+        addLine({ type: 'info', text: '🚀 Interactive mode enabled.' });
+        addLine({ type: 'info', text: 'Type /help for commands.' });
       };
 
       initSequence();
@@ -176,8 +176,15 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
         '',
         '📧 Email: anddhital@gmail.com',
         '🌐 Website: www.anandadhital.com.np',
+        '💼 Full Stack Developer',
         '',
-        'Commands: /help, /contact, /services, /tips, /clear'
+        'Commands:',
+        '  /help      - Show this message',
+        '  /skills    - View tech stack',
+        '  /projects  - View projects',
+        '  /contact   - Contact info',
+        '  /experience- Work experience',
+        '  /clear     - Clear terminal'
       ];
       for (const line of helpLines) {
         addLine({ type: 'info', text: line });
@@ -186,40 +193,82 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
     } else if (lc === '/contact') {
       const contactLines = [
         '',
-        '📧 anddhital@gmail.com',
-        '🌐 www.anandadhital.com.np',
-        '📱 +977-9846921808'
+        '📧 Email: anddhital@gmail.com',
+        '🌐 Website: www.anandadhital.com.np',
+        '📱 Phone: +977-9846921808',
+        '💼 LinkedIn: /in/ananda-dhital-533b06247/',
+        '🐙 GitHub: /ananddhtl'
       ];
       for (const line of contactLines) {
         addLine({ type: 'info', text: line });
         await delay(50);
       }
-    } else if (lc === '/services') {
-      const serviceLines = [
+    } else if (lc === '/skills') {
+      const skillLines = [
         '',
-        '🔧 IT Consultation',
-        '🌐 Web & App Development',
-        '🔍 SEO',
-        '🎨 Graphic Design',
-        '📱 Social Media Marketing',
-        '⭐ Influencer Marketing'
+        '🟢 Backend:',
+        '  • Node.js • Express • NestJS',
+        '  • Laravel • PHP • Python',
+        '  • REST APIs • GraphQL • Microservices',
+        '',
+        '🔵 Frontend:',
+        '  • React • Next.js • TypeScript',
+        '  • Vue.js • Tailwind CSS',
+        '',
+        '🟡 Databases:',
+        '  • PostgreSQL • MongoDB • MySQL',
+        '  • Redis • Firebase',
+        '',
+        '🔴 DevOps:',
+        '  • Docker • AWS • CI/CD',
+        '  • Nginx • Linux'
       ];
-      for (const line of serviceLines) {
+      for (const line of skillLines) {
         addLine({ type: 'info', text: line });
         await delay(50);
       }
-    } else if (lc === '/tips') {
-      const tips = [
-        'SEO: Mobile-first indexing is crucial',
-        'Social: Post 3-5 times/week consistently',
-        'Content: Solve problems, build trust',
-        'Speed: 1s delay = 7% conversion loss'
+    } else if (lc === '/projects') {
+      const projectLines = [
+        '',
+        '🚀 Recent Projects:',
+        '',
+        '• Enterprise SaaS Platform',
+        '  Node.js, React, PostgreSQL, AWS',
+        '  Global markets (UK, UAE, US)',
+        '',
+        '• E-commerce Microservices',
+        '  Laravel, Vue.js, Redis, Docker',
+        '  50k+ daily transactions',
+        '',
+        '• Real-time Dashboard',
+        '  Next.js, TypeScript, WebSockets',
+        '  Real-time analytics for 10k+ users'
       ];
-      const randomTip = tips[Math.floor(Math.random() * tips.length)];
-      addLine({ type: 'info', text: '' });
-      addLine({ type: 'info', text: randomTip });
-      addLine({ type: 'info', text: '' });
-      addLine({ type: 'info', text: 'Type /tips for more!' });
+      for (const line of projectLines) {
+        addLine({ type: 'info', text: line });
+        await delay(50);
+      }
+    } else if (lc === '/experience') {
+      const experienceLines = [
+        '',
+        '📅 4+ Years Experience',
+        '',
+        '• Full Stack Developer (Current)',
+        '  Building enterprise applications',
+        '  Global client base',
+        '',
+        '• Backend Specialist',
+        '  Microservices architecture',
+        '  High-performance APIs',
+        '',
+        '• Tech Lead Experience',
+        '  Team management & mentoring',
+        '  Project planning & delivery'
+      ];
+      for (const line of experienceLines) {
+        addLine({ type: 'info', text: line });
+        await delay(50);
+      }
     } else if (lc === '/clear') {
       setLines([]);
       return;
@@ -241,27 +290,24 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
     }
   };
 
-  // Global keyboard listener - captures typing anywhere on the page (desktop only)
+  // Global keyboard listener
   useEffect(() => {
     if (!interactive) return;
     
     // Check if touch device
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    if (isTouchDevice) return; // Skip global listener on touch devices
+    if (isTouchDevice) return;
 
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      // Ignore if typing in another input/textarea
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
         if (e.target !== inputRef.current) {
           return;
         }
       }
 
-      // Focus our input and let it handle the key
       if (inputRef.current) {
         inputRef.current.focus();
         
-        // If it's a character key, manually add it
         if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
           setInputValue(prev => prev + e.key);
@@ -285,19 +331,13 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
     };
   }, [interactive, inputValue]);
 
-  // Handle terminal click/tap to focus input (especially for mobile)
   const focusInput = (e?: React.MouseEvent | React.TouchEvent) => {
     if (!interactive || !inputRef.current) return;
     
-    // Don't focus if currently scrolling
     if (isScrollingRef.current) {
-      console.log('📜 Ignoring tap during scroll');
       return;
     }
     
-    console.log('🔍 Terminal tapped - attempting to open keyboard');
-    
-    // Prevent any default behavior that might cause scrolling
     if (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -305,40 +345,31 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
     
     setIsTerminalFocused(true);
     
-    // Immediate focus
     inputRef.current.focus();
-    console.log('✅ Input focused');
     
-    // iOS often requires a slight delay and click
     requestAnimationFrame(() => {
       if (inputRef.current) {
         inputRef.current.click();
-        console.log('✅ Input clicked (iOS fix)');
       }
     });
     
-    // Final attempt with longer delay for stubborn devices
     setTimeout(() => {
       if (inputRef.current) {
         inputRef.current.focus();
         inputRef.current.setSelectionRange(inputRef.current.value.length, inputRef.current.value.length);
-        console.log('✅ Final focus attempt');
       }
     }, 100);
   };
 
   const handleTerminalClick = (e: React.MouseEvent) => {
-    console.log('🖱️ Terminal clicked (mouse)');
     focusInput(e);
   };
 
   const handleTerminalTouch = (e: React.TouchEvent) => {
-    console.log('👆 Terminal touched');
     focusInput(e);
   };
 
   const handleInputBlur = () => {
-    // Keep terminal focused state if on mobile
     const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (!isTouchDevice) {
       setIsTerminalFocused(false);
@@ -354,31 +385,24 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
     const handleScroll = () => {
       if (!terminalContainerRef.current || !inputRef.current) return;
       
-      // Set scrolling flag
       isScrollingRef.current = true;
       clearTimeout(scrollTimeout);
       
-      // Check if terminal is in viewport
       const rect = terminalContainerRef.current.getBoundingClientRect();
       const isInViewport = rect.top < window.innerHeight && rect.bottom > 0;
       
-      // If terminal is out of view and keyboard is open, blur input
       if (!isInViewport && isTerminalFocused) {
-        console.log('📜 Terminal out of view - closing keyboard');
         inputRef.current.blur();
         setIsTerminalFocused(false);
       }
       
-      // Reset scrolling flag after scroll ends
       scrollTimeout = setTimeout(() => {
         isScrollingRef.current = false;
       }, 150);
     };
     
-    // Add scroll listener
     window.addEventListener('scroll', handleScroll, { passive: true });
     
-    // Also listen to parent scroll if in a scrollable container
     if (terminalRef.current) {
       terminalRef.current.addEventListener('scroll', handleScroll, { passive: true } as any);
     }
@@ -398,24 +422,25 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
       className="w-full h-full bg-black/95 backdrop-blur-sm border border-zinc-700 rounded-lg flex flex-col overflow-hidden shadow-2xl"
     >
       {/* Terminal Header */}
-      <div className="bg-zinc-900 border-b border-zinc-800 px-2 sm:px-3 py-1.5 sm:py-2 flex-shrink-0">
+      <div className="bg-zinc-900 border-b border-zinc-800 px-2 sm:px-3 py-1.5 sm:py-2 flex-shrink-0 flex items-center justify-between">
         <div 
-          className="inline-block bg-zinc-800 border border-zinc-700 text-green-400 text-[10px] sm:text-xs font-medium"
+          className="inline-block bg-zinc-800 border border-zinc-700 text-green-400 text-[10px] sm:text-xs font-medium px-3 py-1"
           style={{
-            padding: '0.5rem 1rem',  // Increase size of the hexagon
-            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)', // Hexagonal shape
+            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
           }}
         >
           @ananda {isTerminalFocused && <span className="text-green-500">●</span>}
         </div>
+        <span className="text-[10px] text-zinc-400 font-mono hidden sm:block">
+          Full Stack Developer Terminal
+        </span>
       </div>
 
-      {/* Terminal Body - Responsive height */}
+      {/* Terminal Body */}
       <div 
         ref={terminalRef}
         onClick={handleTerminalClick}
         onTouchEnd={(e) => {
-          console.log('👆 Touch end on terminal');
           handleTerminalTouch(e);
         }}
         className="flex-1 overflow-y-auto p-2 sm:p-3 md:p-4 text-[10px] sm:text-xs md:text-sm leading-tight sm:leading-relaxed cursor-text touch-manipulation select-none relative"
@@ -479,23 +504,18 @@ const YetiTerminal = ({ revealProgress }: { revealProgress: number }) => {
             type="text"
             value={inputValue}
             onChange={(e) => {
-              console.log('⌨️ Input changed:', e.target.value);
               setInputValue(e.target.value);
             }}
             onKeyDown={handleKeyDown}
             onBlur={handleInputBlur}
             onFocus={() => {
-              console.log('✅ Input focused!');
               setIsTerminalFocused(true);
             }}
             onClick={(e) => {
-              console.log('🖱️ Input clicked directly');
               e.stopPropagation();
             }}
             onTouchStart={(e) => {
-              console.log('👆 Input touched directly');
               e.stopPropagation();
-              // Prevent double-tap zoom on iOS
               if (e.touches.length > 1) {
                 e.preventDefault();
               }
@@ -631,11 +651,10 @@ const HeroGrid = () => {
   const handleTouchStart = (e: React.TouchEvent) => {
     // Only lock scroll if there are still tiles to reveal
     if (revealedTiles.size >= totalSquares * 0.95) {
-      return; // Let normal scrolling work when grid is mostly revealed
+      return;
     }
     
     setIsTouching(true);
-    // Save current scroll position
     const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
     setScrollPosition(currentScroll);
     
@@ -653,17 +672,15 @@ const HeroGrid = () => {
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    // Only prevent scrolling if grid is not fully revealed
     if (revealedTiles.size >= totalSquares * 0.95) {
-      return; // Allow normal scrolling
+      return;
     }
     
-    e.preventDefault(); // Prevent scrolling while scratching
+    e.preventDefault();
     if (!isTouching) return;
     
-    // Throttle reveals to improve performance
     const now = Date.now();
-    if (now - lastRevealTimeRef.current < 16) { // ~60fps throttle
+    if (now - lastRevealTimeRef.current < 16) {
       return;
     }
     lastRevealTimeRef.current = now;
@@ -679,7 +696,6 @@ const HeroGrid = () => {
     if (!isTouching) return;
     
     setIsTouching(false);
-    // Unlock body scroll and restore scroll position
     document.body.style.overflow = '';
     document.body.style.position = '';
     document.body.style.top = '';
@@ -689,7 +705,6 @@ const HeroGrid = () => {
 
   // Cleanup effect for body scroll lock
   useEffect(() => {
-    // Cleanup function to ensure scroll is always restored
     return () => {
       document.body.style.overflow = '';
       document.body.style.position = '';
@@ -736,7 +751,7 @@ const HeroGrid = () => {
         transition={{ duration: 0.5 }}
       >
         <div className="w-full h-full max-w-4xl" style={{ maxHeight: 'min(600px, 90vh)' }}>
-          <YetiTerminal revealProgress={revealProgress} />
+          <DeveloperTerminal revealProgress={revealProgress} />
         </div>
       </motion.div>
 
@@ -778,7 +793,7 @@ const HeroGrid = () => {
             transition={{ delay: 1, duration: 0.5 }}
           >
             <span className="text-[9px] sm:text-[10px] font-mono text-primary-foreground/50 uppercase tracking-widest">
-              Swipe/Hover to reveal
+              Swipe/Hover to reveal terminal
             </span>
           </motion.div>
         )}

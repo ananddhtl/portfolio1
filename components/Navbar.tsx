@@ -22,9 +22,9 @@ const Navbar = () => {
 
   const navItems = [
     { label: "Capabilities", id: "capabilities", href: "/#capabilities" },
-    { label: "Projects", id: "projects", href: "/projects" },
+    { label: "Journey", id: "journey", href: "/journey" },
     { label: "About", id: "about", href: "/#about" },
-    { label: "Blog", id: "blog", href: "/blog" },
+    // { label: "Blog", id: "blog", href: "/blog" },
     { label: "Contact", id: "contact", href: "/contact" }
   ];
 
