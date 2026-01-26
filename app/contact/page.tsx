@@ -209,7 +209,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Email</span>
-                    <span className="text-white group-hover:text-primary transition-colors">anandadhital@example.com</span>
+                    <span className="text-white group-hover:text-primary transition-colors">anddhital@gmail.com</span>
                   </div>
                 </motion.a>
 
@@ -223,7 +223,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <span className="block text-xs font-mono text-neutral-500 uppercase mb-1">Phone / WhatsApp</span>
-                    <span className="text-white group-hover:text-primary transition-colors">+977 986 5505 986</span>
+                    <span className="text-white group-hover:text-primary transition-colors">+977 9846921808</span>
                   </div>
                 </motion.a>
 
